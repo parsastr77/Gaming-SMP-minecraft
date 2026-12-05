@@ -1,0 +1,143 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero section-wrap" id="home">
+
+    <div class="hero-copy">
+
+        <div class="tag">
+            <span class="live-dot"></span>
+            دنیای ماجراجویی منتظرته
+        </div>
+
+        <h1>سرور اس ام پی <span>گیمینگ</span></h1>
+        <h2>سرور اس ام پی ایرانی</h2>
+
+        <p class="lead">
+            ماجراجویی خودت رو در دنیای گیمینگ اس ام پی شروع کن!
+        </p>
+
+        <div class="server-box" id="server">
+
+            <div class="server-label">
+                <span class="server-icon">▤</span>
+                <span>آدرس سرور</span>
+            </div>
+
+            <code id="serverAddress">{{ server_address }}</code>
+
+            <button class="copy-btn" id="copyButton" type="button">
+                کپی آدرس <span>▣</span>
+            </button>
+
+        </div>
+
+        <section class="server-status-card">
+
+            <div class="status-heading">
+                <h2>وضعیت سرور</h2>
+
+                <span class="status-indicator" id="server-status">
+                    در حال بررسی...
+                </span>
+            </div>
+
+            <div class="status-details">
+
+                <div>
+                    <span>بازیکنان</span>
+                    <strong id="server-players">-- / --</strong>
+                </div>
+
+                <div>
+                    <span>نسخه</span>
+                    <strong id="server-version">--</strong>
+                </div>
+
+            </div>
+
+            <button id="refresh-status" type="button">
+                ↻ بررسی مجدد
+            </button>
+
+        </section>
+
+        <p class="copy-status" id="copyStatus" aria-live="polite"></p>
+
+        <a class="join-button"
+           href="{{ rubika_url }}"
+           target="_blank"
+           rel="noopener">
+
+            عضویت در کانال روبیکا <span>➜</span>
+
+        </a>
+
+    </div>
+
+    <div class="hero-art" aria-label="تصویر ماینکرفت">
+
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+
+        <div class="pixel-cube cube-one"></div>
+        <div class="pixel-cube cube-two"></div>
+
+        <img
+            class="steve-image"
+            src="{{ url_for('static', filename='images/steve-diamond.png') }}"
+            alt="استیو با زره الماس"
+        >
+
+        <div class="art-caption">
+            SURVIVE · BUILD · EXPLORE
+        </div>
+
+    </div>
+
+</section>
+
+<section class="features section-wrap">
+
+    <div class="feature-card">
+
+        <span class="feature-icon">🛡️</span>
+
+        <div>
+            <h3>ماجراجویی گروهی</h3>
+            <p>در کنار دوستانت بازی کن!</p>
+        </div>
+
+    </div>
+
+    <div class="feature-card">
+
+        <span class="feature-icon">💎</span>
+
+        <div>
+            <h3>آینده‌ای روشن</h3>
+            <p>امکانات جدید در راه‌اند.</p>
+        </div>
+
+    </div>
+
+    <div class="feature-card">
+
+        <span class="feature-icon">🎮</span>
+
+        <div>
+            <h3>دنیای سروایوال</h3>
+            <p>بساز، کشف کن و زنده بمان.</p>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}

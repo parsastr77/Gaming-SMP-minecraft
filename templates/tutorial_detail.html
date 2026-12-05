@@ -1,0 +1,46 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="tutorial-detail">
+
+    <a href="{{ url_for('tutorials') }}" class="back-link">
+        ← بازگشت به آموزش‌ها
+    </a>
+
+    <header class="tutorial-detail-header">
+
+        <span class="tutorial-category">
+            {{ tutorial.category }}
+        </span>
+
+        <h1>{{ tutorial.title }}</h1>
+
+        <p>{{ tutorial.description }}</p>
+
+        <span class="tutorial-level">
+            سطح آموزش: {{ tutorial.level }}
+        </span>
+
+    </header>
+
+    <div class="tutorial-article">
+
+        {% for section in tutorial.sections %}
+
+        <article class="tutorial-step">
+
+            <h2>{{ section.title }}</h2>
+
+            <p>{{ section.text }}</p>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

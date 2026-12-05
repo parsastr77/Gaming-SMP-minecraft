@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090616">
+    <meta name="description" content="{% block description %}وب‌سایت سرور ماینکرفت گیمینگ اس ام پی{% endblock %}">
+    <title>{% block title %}گیمینگ اس ام پی | Gaming SMP{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="page-glow"></div>
+
+    <header class="topbar">
+        <a class="brand" href="{{ url_for('index') }}">
+            <img src="{{ url_for('static', filename='images/gaming-logo.jpg') }}" alt="لوگوی Gaming SMP">
+            <span class="brand-text">
+                <strong>گیمینگ اس ام پی</strong>
+                <small>GAMING SMP</small>
+            </span>
+        </a>
+
+        <nav class="navigation" aria-label="منوی اصلی">
+            <a class="nav-link {% if request.endpoint == 'index' %}active{% endif %}"
+               href="{{ url_for('index') }}">صفحه اصلی</a>
+
+            <a class="nav-link {% if request.endpoint == 'description' %}active{% endif %}"
+               href="{{ url_for('description') }}">توضیحات</a>
+
+            <a href="{{ url_for('tutorials') }}"
+                class="nav-link {% if request.endpoint in ['tutorials', 'tutorial_detail'] %}active{% endif %}"> آموزش ها</a>
+            </nav>
+
+        <a class="rubika-top" href="{{ rubika_url }}" target="_blank" rel="noopener">
+            کانال روبیکا ↗
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو">☰</button>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <span>© Gaming SMP</span>
+        <span>ساخته‌شده با 💜 برای جامعه گیمینگ</span>
+        <a href="{{ rubika_url }}" target="_blank" rel="noopener">کانال روبیکا</a>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="tutorial-page">
+
+    <div class="tutorial-hero">
+        <span class="section-tag">GAMING SMP ACADEMY</span>
+        <h1>مرکز آموزش ماینکرفت</h1>
+        <p>
+            آموزش‌ها و راهنماهای کاربردی Minecraft Java Edition
+            برای بازیکنان مبتدی و حرفه‌ای
+        </p>
+    </div>
+
+    <div class="tutorial-grid">
+
+        {% for slug, tutorial in tutorials.items() %}
+
+        <a href="{{ url_for('tutorial_detail', slug=slug) }}"
+           class="tutorial-card">
+
+            <div class="tutorial-image">
+                <img src="{{ url_for('static', filename='images/' + tutorial.image) }}"
+                     alt="{{ tutorial.title }}">
+            </div>
+
+            <div class="tutorial-content">
+
+                <span class="tutorial-category">
+                    {{ tutorial.category }}
+                </span>
+
+                <h2>{{ tutorial.title }}</h2>
+
+                <p>{{ tutorial.description }}</p>
+
+                <div class="tutorial-footer">
+                    <span>{{ tutorial.level }}</span>
+                    <span>مطالعه آموزش ←</span>
+                </div>
+
+            </div>
+
+        </a>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

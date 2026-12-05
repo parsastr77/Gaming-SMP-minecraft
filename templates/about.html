@@ -1,0 +1,60 @@
+
+{% extends "base.html" %}
+
+{% block title %}درباره ما | Gaming SMP{% endblock %}
+
+{% block description %}
+آشنایی با سازندگان و تیم Gaming SMP
+{% endblock %}
+
+{% block content %}
+
+<section class="info-grid section-wrap">
+
+    <article class="panel about-panel">
+
+        <div class="panel-heading">
+            <span class="heading-icon">ⓘ</span>
+            <h3>درباره ما</h3>
+        </div>
+
+        <div class="about-logo">
+            <img src="{{ url_for('static', filename='images/gaming-logo.jpg') }}"
+                 alt="لوگوی گیمینگ اس ام پی">
+        </div>
+
+        <div class="about-details">
+
+            <h4>تیم Redstone</h4>
+
+            <p>
+                ارتباط با تیم رد استون:
+            </p>
+
+            <p><span>توسعه‌دهنده سایت:</span> The Y-Zone</p>
+
+            <p><span>مالک سرور:</span> BS BOB</p>
+
+            <div class="divider-line"></div>
+
+            <p><span>کانال روبیکا Gaming SMP:</span></p>
+
+            <a href="{{ rubika_url }}" target="_blank" rel="noopener">
+                rubika.ir/gamingsmp ↗
+            </a>
+
+            <p><span>کانال روبیکا BS BOB:</span></p>
+
+            <a href="https://rubika.ir/Noopkayd1008"
+               target="_blank"
+               rel="noopener">
+                rubika.ir/Noopkayd1008 ↗
+            </a>
+
+        </div>
+
+    </article>
+
+</section>
+
+{% endblock %}
